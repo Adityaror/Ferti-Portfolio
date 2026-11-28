@@ -1,17 +1,42 @@
 import React, { useState } from 'react'
 import { CheckCircle2 } from 'lucide-react'
 
+const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+
 export default function ContactSection() {
   const [email, setEmail] = useState('')
+  const [description, setDescription] = useState('')
+  const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
+
+  const validate = () => {
+    const newErrors = {}
+    const trimmedEmail = email.trim()
+    const trimmedDesc = description.trim()
+
+    if (!trimmedEmail) {
+      newErrors.email = 'Email address is required.'
+    } else if (!EMAIL_REGEX.test(trimmedEmail)) {
+      newErrors.email = 'Please enter a valid email address (e.g. name@domain.com).'
+    }
+
+    if (!trimmedDesc) {
+      newErrors.description = 'Description / message is required.'
+    }
+
+    setErrors(newErrors)
+    return Object.keys(newErrors).length === 0
+  }
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    if (!email) return
+    if (!validate()) return
     setSubmitted(true)
     setTimeout(() => {
       setSubmitted(false)
       setEmail('')
+      setDescription('')
+      setErrors({})
     }, 4000)
   }
 
@@ -49,11 +74,11 @@ export default function ContactSection() {
             <div className="p-5 rounded border border-emerald-300 bg-emerald-50 text-emerald-800 flex items-center gap-3">
               <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
               <p className="text-sm font-medium">
-                Thank you for subscribing! We'll keep you updated on latest agricultural developments.
+                Thank you for reaching out! We'll review your details and get back to you shortly.
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} noValidate className="space-y-4">
               <div>
                 <div className="flex items-baseline justify-between mb-2">
                   <label htmlFor="stay-in-touch-email" className="text-sm font-medium text-gray-900 flex items-center gap-1">
@@ -68,18 +93,65 @@ export default function ContactSection() {
                   id="stay-in-touch-email"
                   type="email"
                   required
+                  placeholder="Enter your email address"
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded border border-gray-300 focus:outline-none focus:border-gray-600 text-sm text-gray-900 bg-white transition-colors"
+                  onChange={(e) => {
+                    setEmail(e.target.value)
+                    if (errors.email) {
+                      if (EMAIL_REGEX.test(e.target.value.trim())) {
+                        setErrors((prev) => ({ ...prev, email: '' }))
+                      }
+                    }
+                  }}
+                  className={`w-full px-3.5 py-2.5 rounded border ${
+                    errors.email
+                      ? 'border-red-500 focus:border-red-500 ring-1 ring-red-400'
+                      : 'border-gray-300 focus:border-gray-600'
+                  } focus:outline-none text-sm text-gray-900 bg-white transition-colors`}
                 />
+                {errors.email && (
+                  <p className="mt-1.5 text-xs text-red-600 font-medium">
+                    {errors.email}
+                  </p>
+                )}
+              </div>
+
+              {/* Description Input */}
+              <div>
+                <label htmlFor="stay-in-touch-desc" className="block text-sm font-medium text-gray-900 mb-2">
+                  Description / Message <span className="text-red-500 font-bold">*</span>
+                </label>
+                <textarea
+                  id="stay-in-touch-desc"
+                  rows={4}
+                  required
+                  placeholder="Enter your requirement, inquiry, or message description..."
+                  value={description}
+                  onChange={(e) => {
+                    setDescription(e.target.value)
+                    if (errors.description && e.target.value.trim()) {
+                      setErrors((prev) => ({ ...prev, description: '' }))
+                    }
+                  }}
+                  className={`w-full px-3.5 py-2.5 rounded border ${
+                    errors.description
+                      ? 'border-red-500 focus:border-red-500 ring-1 ring-red-400'
+                      : 'border-gray-300 focus:border-gray-600'
+                  } focus:outline-none text-sm text-gray-900 bg-white transition-colors resize-y`}
+                />
+                {errors.description && (
+                  <p className="mt-1.5 text-xs text-red-600 font-medium">
+                    {errors.description}
+                  </p>
+                )}
               </div>
 
               <div>
                 <button
                   type="submit"
-                  className="px-6 py-2 bg-[#1c1c1c] hover:bg-black text-white text-xs sm:text-sm font-semibold rounded-[3px] transition-colors shadow-xs"
+                  className="px-6 py-2.5 bg-[#1c1c1c] hover:bg-black text-white text-xs sm:text-sm font-semibold rounded-[3px] transition-colors shadow-xs cursor-pointer"
                 >
-                  Subscribe
+                  Submit Inquiry
                 </button>
               </div>
             </form>

@@ -15,7 +15,7 @@ export default function HeroBanner() {
       id="home"
       className="relative min-h-screen sm:min-h-[720px] lg:min-h-[820px] w-full flex flex-col justify-between items-center text-white pt-24 sm:pt-28 pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden"
     >
-      {/* 1. Background Video Starting at 7 Seconds with High Visibility / Opacity */}
+      {/* 1. Background Video with High Visibility / Opacity */}
       <video
         ref={videoRef}
         autoPlay
@@ -25,8 +25,10 @@ export default function HeroBanner() {
         preload="auto"
         className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none opacity-100"
       >
-        <source src="/Video/1013%20(2)(1).mp4" type="video/mp4" />
-        <source src="/Video/1013 (2)(1).mp4" type="video/mp4" />
+        <source src="/Video new/WhatsApp%20Video%202026-10-16%20at%2017.25.32.mp4" type="video/mp4" />
+        <source src="/Video new/WhatsApp Video 2026-10-16 at 17.25.32.mp4" type="video/mp4" />
+        <source src="/Video/hero-banner.mp4" type="video/mp4" />
+        <source src="/Video/hero.mp4" type="video/mp4" />
       </video>
 
       {/* 2. Light Subtle Gradient Overlay (Much clearer video visibility) */}

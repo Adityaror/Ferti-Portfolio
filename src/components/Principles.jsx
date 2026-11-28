@@ -93,7 +93,7 @@ export default function Principles() {
             Our <span className="text-[#f5a623]">Principles</span>
           </h2>
           <p className="text-gray-300 text-base font-light italic">
-            “The Foundation of Ferti Group’s Success”
+            “The Foundation of Vian Agro Science’s Success”
           </p>
 
           {/* Interactive Hint Badge */}
@@ -156,7 +156,7 @@ export default function Principles() {
                 </div>
 
                 <div className="pt-4 border-t border-white/10 text-[10px] uppercase font-mono text-[#f5a623] tracking-widest flex items-center justify-between">
-                  <span>Ferti Standard</span>
+                  <span>Vian Agro Standard</span>
                   <span className="opacity-0 group-hover:opacity-100 transition-opacity text-white text-[11px] font-sans">
                     Explore →
                   </span>

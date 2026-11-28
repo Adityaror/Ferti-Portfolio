@@ -1,5 +1,5 @@
 import React from 'react'
-import aboutFertiImg from '../assets/about-ferti.jpg'
+import aboutAgroImg from '../assets/about-ferti.jpg'
 
 export default function HomeAbout() {
   return (
@@ -9,7 +9,7 @@ export default function HomeAbout() {
         {/* 1. Centered Header & Intro (Matching Exact Centech Reference) */}
         <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#0a4d25] tracking-tight leading-tight">
-            Welcome to Ferti
+            Welcome to Vian Agro Science
           </h2>
           <p className="mt-4 text-sm sm:text-base text-gray-500 leading-relaxed">
             Dedicated to advancing sustainable plant care through biological innovation and high-efficiency crop nutrition solutions that support grower prosperity and soil vitality.
@@ -48,8 +48,8 @@ export default function HomeAbout() {
             <div className="w-full max-w-lg bg-gradient-to-br from-[#f2f7ef] to-[#e4efe0] p-6 sm:p-8 rounded-[2.5rem] border border-[#d6ebd0] relative shadow-sm">
               <div className="relative p-2 rounded-[2.2rem] border border-[#9fcb8b]/60 bg-white/40">
                 <img
-                  src={aboutFertiImg}
-                  alt="Ferti sustainable crop nutrition seedling and fertilizer"
+                  src={aboutAgroImg}
+                  alt="Vian Agro Science sustainable crop nutrition seedling and fertilizer"
                   className="w-full h-[280px] sm:h-[340px] object-cover rounded-[1.8rem] shadow-md transition-transform duration-300 hover:scale-[1.01]"
                 />
               </div>

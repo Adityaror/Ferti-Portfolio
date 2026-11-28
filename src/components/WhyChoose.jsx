@@ -44,7 +44,7 @@ export default function WhyChoose() {
           <div className="md:col-span-7 bg-white p-8 sm:p-12 lg:p-14 shadow-2xl border border-gray-100 md:-ml-6 relative z-10">
             {/* Heading in Exact Reference Serif Font */}
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-gray-900 tracking-tight leading-tight mb-7">
-              Why Choose Ferti
+              Why Choose Vian Agro Science
             </h2>
 
             {/* Checkmarked Project Details */}

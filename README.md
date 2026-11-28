@@ -1,4 +1,4 @@
-# 🌱 Ferti — Sustainable Plant Care & Advanced Bio-Fertilizers
+# 🌱 Vian Agro Science — Sustainable Plant Care & Advanced Bio-Fertilizers
 
 > **Experience the Future of Plant Care.** High-efficiency NPK Liquid Gel Fertilizers, Biostimulants, and Organic Agricultural Solutions engineered for sustainable crop yields and soil vitality.
 
@@ -12,7 +12,7 @@
 
 ## 📖 Overview
 
-**Ferti** is a high-performance web platform for a modern agrochemical and biological plant nutrition manufacturer. The application presents an interactive showcase of patented liquid gel fertilizers, bio-stimulants, and crop growth stage nutrition guides, alongside key commercial business verticals, certifications, and global export infrastructure.
+**Vian Agro Science** is a high-performance web platform for a modern agrochemical and biological plant nutrition manufacturer. The application presents an interactive showcase of patented liquid gel fertilizers, bio-stimulants, and crop growth stage nutrition guides, alongside key commercial business verticals, certifications, and global export infrastructure.
 
 ---
 
@@ -20,9 +20,9 @@
 
 - **Full-Bleed Video Hero**: Looping background video header with high-contrast typography, interactive CTAs, and smooth-scroll anchors.
 - **Interactive Multi-Category Mega Menu**: Categorized directory for NPK Liquid Gels, Organic Blends, Micronutrient Suspensions, and FCO Biostimulants.
-- **Explore Business Verticals**: Dedicated showcase for *Crop Science*, *Pharmaceuticals*, and *Consumer Health* with customized visual cards.
-- **Panoramic 4-Pillar Showcase**: Interactive multi-column layout highlighting Company, Crop Protection, Seeds, and Sustainable Agriculture with animated hover expansion.
-- **Why Choose Ferti**: Framed agri-visual presentation covering zero-residue formulations, slow-release emulsion tech, and international quality standards.
+- **Explore Business Verticals**: Dedicated showcase for *Crop Science*, *Food Processing*, and *Interstate Supply Chain* with customized visual cards.
+- **Panoramic 4-Pillar Showcase**: Interactive multi-column layout highlighting Agriculture, Company, Vian Crop Solution, and Import & Export with animated hover expansion.
+- **Why Choose Vian Agro Science**: Framed agri-visual presentation covering zero-residue formulations, slow-release emulsion tech, and international quality standards.
 - **Interactive 3D Principles Deck**: 4 core values (*Ecology*, *Care*, *Health*, *Fairness*) with an interactive card deck that fans out on hover/touch.
 - **Crop Growth Stage Navigator**: Tailored nutrition guidance spanning Leafy, Vegetative, Flowering, Fruit Sizing, and Post-Harvest stages.
 - **Digital Flipbook Catalogs**: Slide-out drawer with direct access to digital product brochures and company profile catalogs.

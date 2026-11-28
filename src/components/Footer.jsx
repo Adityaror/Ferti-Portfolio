@@ -1,5 +1,5 @@
 import React from 'react'
-import { Sprout } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 export default function Footer() {
   return (
@@ -11,40 +11,13 @@ export default function Footer() {
           
           {/* Column 1: Brand & Socials (colum-one) */}
           <div className="space-y-4">
-            <div className="flex items-center gap-3">
-              <svg 
-                className="w-9 h-9 shrink-0 drop-shadow-[0_2px_8px_rgba(126,169,55,0.35)]" 
-                viewBox="0 0 36 36" 
-                fill="none" 
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M19 4C10.7 4 4 10.7 4 19C4 27.3 10.7 34 19 34C24 34 28.5 31.5 31.2 27.8C29.2 29 26.5 29.8 23.5 29.8C15.8 29.8 9.5 23.5 9.5 15.8C9.5 11 12 6.8 15.8 4.5C16.8 4.2 17.9 4 19 4Z"
-                  fill="#7ea937"
-                />
-                <path
-                  d="M9.5 20C13.5 20 17 16.5 19 11"
-                  stroke="white"
-                  strokeWidth="1.4"
-                  strokeLinecap="round"
-                  opacity="0.8"
-                />
-                <path
-                  d="M25 12C25 12 19.5 19.5 19.5 23.5C19.5 26.5 22 29 25 29C28 29 30.5 26.5 30.5 23.5C30.5 19.5 25 12 25 12Z"
-                  fill="#f5a623"
-                />
-                <path
-                  d="M23 21C22 22.5 22 24.5 23 26"
-                  stroke="white"
-                  strokeWidth="1.2"
-                  strokeLinecap="round"
-                  opacity="0.7"
-                />
-              </svg>
-              <span className="font-heading font-medium text-[24px] tracking-[0.16em] text-white uppercase leading-none">
-                FERTI
-              </span>
-            </div>
+            <Link to="/" className="inline-block py-1">
+              <img 
+                src="/agro-white.png" 
+                alt="Vian Agro Science" 
+                className="h-12 sm:h-14 w-auto object-contain" 
+              />
+            </Link>
 
             <p className="text-xs sm:text-sm text-gray-300 max-w-sm leading-relaxed">
               Fertilizing not just crops, but the sustainable future of agriculture
@@ -69,11 +42,14 @@ export default function Footer() {
               Useful Links
             </h3>
             <ul className="space-y-2 text-xs sm:text-sm text-gray-300">
-              <li><a href="#home" className="hover:text-[#f5a623] transition-colors">Home</a></li>
-              <li><a href="#about" className="hover:text-[#f5a623] transition-colors">About Us</a></li>
-              <li><a href="#companies" className="hover:text-[#f5a623] transition-colors">Our Companies</a></li>
-              <li><a href="#why-choose" className="hover:text-[#f5a623] transition-colors">Why Choose Ferti</a></li>
-              <li><a href="#contact" className="hover:text-[#f5a623] transition-colors">Stay in Touch</a></li>
+              <li><Link to="/" className="hover:text-[#f5a623] transition-colors">Home</Link></li>
+              <li><Link to="/about" className="hover:text-[#f5a623] transition-colors">About Us</Link></li>
+              <li><Link to="/products" className="hover:text-[#f5a623] transition-colors">Products</Link></li>
+              <li><Link to="/crop-solutions" className="hover:text-[#f5a623] transition-colors">Crop Solutions</Link></li>
+              <li><Link to="/gallery" className="hover:text-[#f5a623] transition-colors">Farm Gallery</Link></li>
+              <li><Link to="/rnd" className="hover:text-[#f5a623] transition-colors">R&amp;D &amp; Crop Guides</Link></li>
+              <li><Link to="/why-choose" className="hover:text-[#f5a623] transition-colors">Why Choose Vian Agro</Link></li>
+              <li><Link to="/contact" className="hover:text-[#f5a623] transition-colors">Contact Us</Link></li>
             </ul>
           </div>
 
@@ -117,7 +93,7 @@ export default function Footer() {
 
         {/* Bottom Bar (copyrit-block) */}
         <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
-          <p>Copyright ©FERTI. All Right Reserved.</p>
+          <p>Copyright © Vian Agro Science. All Rights Reserved.</p>
           <div className="flex gap-6">
             <a href="#" className="hover:text-white transition-colors">Terms & Conditions</a>
             <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>

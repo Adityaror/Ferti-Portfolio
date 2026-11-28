@@ -47,7 +47,7 @@ const STAGES = [
     stageName: 'Fruit Size',
     category: 'NPK Liquid Gel Fertilizer',
     title: 'NPK Liquid Gel 10:10:50:2',
-    desc: 'Ferti’s emulsion-based slow-release liquid gel fertilizer, NPK 10:10:50:02, is specifically formulated to address potassium deficiency or requirements in plants. It provides an equal portion of nitrogen and phosphorus, along with high potassium and the added benefit of the micronutrient boron.',
+    desc: 'Vian Agro’s emulsion-based slow-release liquid gel fertilizer, NPK 10:10:50:02, is specifically formulated to address potassium deficiency or requirements in plants. It provides an equal portion of nitrogen and phosphorus, along with high potassium and the added benefit of the micronutrient boron.',
     highlights: ['High Potassium (50%)', 'Boron fortified (2%)', 'Fruit enlargement & brix boost']
   },
   {
@@ -55,7 +55,7 @@ const STAGES = [
     stageName: 'Post Harvest Stage',
     category: 'Micronutrients Liquid Fertilizer',
     title: 'Calcium + Boron Liquid Suspension',
-    desc: 'Ferti’s Calcium Boron Liquid is a micronutrient product that delivers both Calcium and Boron to plants. A perfect combination of a secondary nutrient and a micronutrient that play vital roles in the plant growth process and orchard tissue reinforcement after harvesting.',
+    desc: 'Vian Agro’s Calcium Boron Liquid is a micronutrient product that delivers both Calcium and Boron to plants. A perfect combination of a secondary nutrient and a micronutrient that play vital roles in the plant growth process and orchard tissue reinforcement after harvesting.',
     highlights: ['Dual secondary & trace formula', 'Fortifies woody tissue reserves', 'Prepares perennial plants for next cycle']
   }
 ]
@@ -112,7 +112,7 @@ export default function OurProductStages() {
             <div className="w-36 h-48 rounded-2xl bg-gradient-to-b from-[#0a4d25] to-[#042412] text-white p-4 shadow-2xl flex flex-col justify-between border-2 border-[#f5a623]/60 relative">
               <div className="flex justify-between items-center text-[10px] font-bold text-[#f5a623]">
                 <Sprout className="w-4 h-4" />
-                <span>FERTI GEL</span>
+                <span>VIAN AGRO</span>
               </div>
               <div className="my-auto">
                 <span className="text-[10px] text-gray-300 uppercase tracking-widest block font-mono">Stage 0{curStage.id}</span>

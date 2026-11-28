@@ -18,8 +18,16 @@
     font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
   }
 
-  .font-serif {
-    font-family: 'Merriweather', Georgia, Cambria, serif !important;
+  .font-crop-title {
+    font-family: 'Montserrat', 'Outfit', system-ui, -apple-system, sans-serif;
+  }
+
+  .font-crop-body {
+    font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  .font-playfair {
+    font-family: 'Playfair Display', Georgia, serif;
   }
 }
 

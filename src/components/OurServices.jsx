@@ -10,7 +10,7 @@ const SERVICES_DATA = [
   },
   {
     title: 'Bulk Agriculture Products',
-    desc: 'Since the inception of Ferti Elixir, we have been specializing in bulk manufacturing of quality Agriculture Solutions. Nano Fertilizers, NPK Gel Fertilizers, Bio-Fertilizers, Bio-Pesticides, Organic Fertilizers, Water Soluble Fertilizers, etc. are just a few of an extensive list of products that we offer in bulk quantities.',
+    desc: 'Since the inception of Vian Agro Science, we have been specializing in bulk manufacturing of quality Agriculture Solutions. Nano Fertilizers, NPK Gel Fertilizers, Bio-Fertilizers, Bio-Pesticides, Organic Fertilizers, Water Soluble Fertilizers, etc. are just a few of an extensive list of products that we offer in bulk quantities.',
     icon: Droplets,
     highlight: 'High Tonnage Capacity'
   },
