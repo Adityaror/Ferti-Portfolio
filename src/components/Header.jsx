@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef, useMemo } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Menu, X, ChevronDown, ArrowRight, Search } from 'lucide-react'
 
@@ -48,11 +48,105 @@ const NAV_LINKS = [
   { id: 'contact', label: 'Contact Us', to: '/contact' }
 ]
 
+const SEARCH_INDEX = [
+  {
+    type: 'Product',
+    title: 'Mruda Potash (मृदा पोटाश) — PDM Potash K₂O',
+    subtitle: 'Net Weight: 50 kg • Fruit Sizing, Color & Brix',
+    keywords: 'potash mruda k2o potassium fruit size brix color',
+    to: '/products',
+    image: '/Products/image (3).png'
+  },
+  {
+    type: 'Product',
+    title: 'Bhu-Vardhan (भू-वर्धन) — 100% NPK Organic Manure',
+    subtitle: 'Net Weight: 50 kg • Soil Fertility & Root Growth',
+    keywords: 'bhu vardhan bhu-vardhan organic manure npk soil root',
+    to: '/products',
+    image: '/Products/image (4).png'
+  },
+  {
+    type: 'Product',
+    title: 'Mruda CARBION — Organic Carbon Granules',
+    subtitle: 'Net Weight: 10 kg • Moisture Retention & Uptake',
+    keywords: 'carbion carbon granules moisture retention soil',
+    to: '/products',
+    image: '/Products/image (5).png'
+  },
+  {
+    type: 'Product',
+    title: 'Mruda Sanjivani (मृदा संजीवनी) — Bio-Vitalizer Manure',
+    subtitle: 'Net Weight: 50 kg • Plant Vitality & Flower Retention',
+    keywords: 'sanjivani vitalizer bio-stimulant flower drop stress',
+    to: '/products',
+    image: '/Products/image (6).png'
+  },
+  {
+    type: 'Product',
+    title: 'Mruda Potash Finisher Edition — Export Brix K₂O',
+    subtitle: 'Net Weight: 50 kg • Peak Ripening & Shelf Life',
+    keywords: 'potash finisher export brix ripening luster',
+    to: '/products',
+    image: '/Products/image (7).png'
+  },
+  {
+    type: 'Crop Guide',
+    title: 'Pomegranate (अनार) Crop Solution',
+    subtitle: 'Stage-by-stage Bahar bloom, fruit set & rind care',
+    keywords: 'pomegranate anar bahar orchard',
+    to: '/crops/pomegranate',
+    image: '/crops/pomegranate.jpg'
+  },
+  {
+    type: 'Crop Guide',
+    title: 'Chili & Pepper (मिर्च) Nutrition Guide',
+    subtitle: 'Capsicum annuum Nutrigation™, Calcium & BER defense',
+    keywords: 'chili pepper capsicum ber calcium blossom end rot',
+    to: '/rnd',
+    image: '/crops/chili.jpg'
+  },
+  {
+    type: 'Crop Guide',
+    title: 'Grapes (अंगूर) & Cotton (कपास) Solutions',
+    subtitle: 'Export viticulture & commercial field crop schedules',
+    keywords: 'grapes cotton angoor kapas vineyard field',
+    to: '/crop-solutions',
+    image: '/crops/grapes.jpg'
+  },
+  {
+    type: 'Page',
+    title: 'Farm Gallery — 36 Real Field Captures',
+    subtitle: 'Pomegranate, Date Palm, Muskmelon, Papaya & Polyhouse',
+    keywords: 'gallery photos date palm muskmelon papaya dragon fruit',
+    to: '/gallery',
+    image: '/Images/gallery-hero-banner.jpg'
+  },
+  {
+    type: 'Page',
+    title: 'Why Choose Vian Agro Science',
+    subtitle: 'Zero-chloride purity, 94%+ NUE & regional proofs',
+    keywords: 'why choose purity nue drip emitter comparison',
+    to: '/why-choose',
+    image: '/Images/why-choose-hero-banner.jpg'
+  },
+  {
+    type: 'Page',
+    title: 'About Us & Contact Agronomy Desk',
+    subtitle: 'Our mission, story & direct 24h consultation',
+    keywords: 'about us contact phone email dealership inquiry',
+    to: '/contact',
+    image: '/Images/contact-hero-banner.jpg'
+  }
+]
+
 export default function Header() {
   const location = useLocation()
   const navigate = useNavigate()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
   const [isScrolled, setIsScrolled] = useState(false)
+  const searchInputRef = useRef(null)
 
   const pathname = location.pathname
   const isHomePage = pathname === '/'
@@ -82,6 +176,39 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [isHomePage])
 
+  useEffect(() => {
+    if (!searchOpen) return
+    const timer = setTimeout(() => {
+      searchInputRef.current?.focus()
+    }, 60)
+    const onKey = (e) => {
+      if (e.key === 'Escape') setSearchOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [searchOpen])
+
+  const searchResults = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase()
+    if (!q) return SEARCH_INDEX.slice(0, 6)
+    return SEARCH_INDEX.filter(
+      (item) =>
+        item.title.toLowerCase().includes(q) ||
+        item.subtitle.toLowerCase().includes(q) ||
+        item.keywords.toLowerCase().includes(q) ||
+        item.type.toLowerCase().includes(q)
+    )
+  }, [searchQuery])
+
+  const handleSearchResultClick = (to) => {
+    setSearchOpen(false)
+    setSearchQuery('')
+    navigate(to)
+  }
+
   const tabClass = (active) =>
     `h-full flex items-center gap-1.5 px-2.5 xl:px-4 text-xs xl:text-[13px] whitespace-nowrap transition-colors cursor-pointer ${
       active
@@ -92,155 +219,260 @@ export default function Header() {
     }`
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isSolid
-          ? 'bg-white/95 border-b border-slate-200/80 shadow-md backdrop-blur-md'
-          : 'bg-transparent border-b border-white/10 backdrop-blur-[2px]'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-15 flex items-center justify-between gap-2">
-        {/* Official Vian Agro Science Logo */}
-        <Link
-          to="/"
-          className="flex items-center group shrink-0 py-1 transition-transform duration-200 hover:scale-105"
-        >
-          <img
-            src="/agro.png"
-            alt="Vian Agro Science"
-            className="h-9 sm:h-11 w-auto object-contain"
-          />
-        </Link>
+    <>
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          isSolid
+            ? 'bg-white/95 border-b border-slate-200/80 shadow-md backdrop-blur-md'
+            : 'bg-transparent border-b border-white/10 backdrop-blur-[2px]'
+        }`}
+      >
+        <div className="relative w-full px-4 sm:px-6 lg:px-8 h-14 sm:h-15 flex items-center justify-between gap-4">
+          {/* Official Vian Agro Science Logo (Far Left) */}
+          <Link
+            to="/"
+            className="flex items-center group shrink-0 py-1 transition-transform duration-200 hover:scale-105"
+          >
+            <img
+              src="/agro.png"
+              alt="Vian Agro Science"
+              className="h-9 sm:h-11 w-auto object-contain"
+            />
+          </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-stretch h-14 sm:h-15">
-          {NAV_LINKS.map((item) => {
-            const active = getIsActive(item)
+          {/* Desktop Navigation (Centered / Balanced) */}
+          <nav className="hidden lg:flex items-stretch h-14 sm:h-15 mx-auto">
+            {NAV_LINKS.map((item) => {
+              const active = getIsActive(item)
 
-            if (item.hasDropdown) {
-              return (
-                <div key={item.id} className="relative group h-full flex items-stretch">
-                  <button
-                    type="button"
-                    onClick={() => navigate('/products')}
-                    className={tabClass(active)}
-                  >
-                    <span>{item.label}</span>
-                    <ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform group-hover:rotate-180 ${
-                        active
-                          ? 'text-white'
-                          : isSolid
-                          ? 'text-slate-500 group-hover:text-[#0B4A38]'
-                          : 'text-white/80 group-hover:text-white'
-                      }`}
-                    />
-                  </button>
+              if (item.hasDropdown) {
+                return (
+                  <div key={item.id} className="relative group h-full flex items-stretch">
+                    <button
+                      type="button"
+                      onClick={() => navigate('/products')}
+                      className={tabClass(active)}
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 transition-transform group-hover:rotate-180 ${
+                          active
+                            ? 'text-white'
+                            : isSolid
+                            ? 'text-slate-500 group-hover:text-[#0B4A38]'
+                            : 'text-white/80 group-hover:text-white'
+                        }`}
+                      />
+                    </button>
 
-                  <div className="absolute left-[-120px] top-full w-[620px] p-4 bg-white text-gray-800 border border-[#0B4A38]/12 rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 grid grid-cols-2 gap-3.5 z-50">
-                    {PRODUCT_CATEGORIES.map((cat) => (
-                      <Link
-                        key={cat.id}
-                        to={`/products?category=${cat.id}`}
-                        className="p-3 bg-[#FAFBF9] hover:bg-[#FFF8EE] rounded-xl border border-[#0B4A38]/10 hover:border-[#F29B2E]/50 transition-colors block"
-                      >
-                        <h4 className="text-xs font-bold text-[#0B4A38] mb-1.5">{cat.title}</h4>
-                        <ul className="space-y-0.5">
-                          {cat.items.map((prod) => (
-                            <li key={prod} className="text-[11px] text-gray-600 truncate">
-                              • {prod}
-                            </li>
-                          ))}
-                        </ul>
-                      </Link>
-                    ))}
-                    <div className="col-span-2 pt-2.5 border-t border-gray-100 flex justify-between items-center text-xs">
-                      <span className="text-gray-500 font-medium">
-                        150+ Formulations Certified
-                      </span>
-                      <div className="flex items-center gap-4">
+                    <div className="absolute left-[-120px] top-full w-[620px] p-4 bg-white text-gray-800 border border-[#0B4A38]/12 rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 grid grid-cols-2 gap-3.5 z-50">
+                      {PRODUCT_CATEGORIES.map((cat) => (
                         <Link
-                          to="/crop-solutions"
-                          className="font-semibold text-[#4B4F52] hover:text-[#0B4A38]"
+                          key={cat.id}
+                          to={`/products?category=${cat.id}`}
+                          className="p-3 bg-[#FAFBF9] hover:bg-[#FFF8EE] rounded-xl border border-[#0B4A38]/10 hover:border-[#F29B2E]/50 transition-colors block"
                         >
-                          Crop Solutions
+                          <h4 className="text-xs font-bold text-[#0B4A38] mb-1.5">{cat.title}</h4>
+                          <ul className="space-y-0.5">
+                            {cat.items.map((prod) => (
+                              <li key={prod} className="text-[11px] text-gray-600 truncate">
+                                • {prod}
+                              </li>
+                            ))}
+                          </ul>
                         </Link>
-                        <Link
-                          to="/products"
-                          className="font-bold text-[#0B4A38] hover:text-[#F29B2E] flex items-center gap-1"
-                        >
-                          Explore Full Catalog <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
+                      ))}
+                      <div className="col-span-2 pt-2.5 border-t border-gray-100 flex justify-between items-center text-xs">
+                        <span className="text-gray-500 font-medium">
+                          5 Core Flagship Formulations
+                        </span>
+                        <div className="flex items-center gap-4">
+                          <Link
+                            to="/crop-solutions"
+                            className="font-semibold text-[#4B4F52] hover:text-[#0B4A38]"
+                          >
+                            Crop Solutions
+                          </Link>
+                          <Link
+                            to="/products"
+                            className="font-bold text-[#0B4A38] hover:text-[#F29B2E] flex items-center gap-1"
+                          >
+                            Explore Full Catalog <ArrowRight className="w-3.5 h-3.5" />
+                          </Link>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
+                )
+              }
+
+              return (
+                <Link key={item.id} to={item.to} className={tabClass(active)}>
+                  <span>{item.label}</span>
+                </Link>
               )
-            }
+            })}
+          </nav>
 
-            return (
-              <Link key={item.id} to={item.to} className={tabClass(active)}>
-                <span>{item.label}</span>
-              </Link>
-            )
-          })}
-
-          {/* Search Icon Button */}
-          <div className="flex items-center pl-2">
-            <Link
-              to="/products?focus=search"
-              className="w-8 h-8 rounded-lg bg-[#0B4A38] hover:bg-[#7ea937] text-white flex items-center justify-center transition-colors shadow-sm"
-              title="Search Formulations"
+          {/* Far Right Corner: Functional Search Button (Desktop) + Mobile Controls */}
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="w-9 h-9 rounded-lg bg-[#0B4A38] hover:bg-[#7ea937] text-white flex items-center justify-center transition-colors shadow-sm cursor-pointer"
+              title="Search Products, Crops & Guides"
+              aria-label="Open Global Search"
             >
-              <Search className="w-3.5 h-3.5" />
-            </Link>
+              <Search className="w-4 h-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Toggle Menu"
+              className={`lg:hidden p-1.5 rounded-lg transition-colors ${
+                isSolid ? 'text-slate-800 hover:bg-slate-200' : 'text-white hover:bg-white/10'
+              }`}
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
-        </nav>
-
-        {/* Mobile Controls */}
-        <div className="lg:hidden flex items-center gap-2">
-          <Link
-            to="/products?focus=search"
-            className="w-8 h-8 rounded-lg bg-[#0B4A38] text-white flex items-center justify-center"
-            aria-label="Search Formulations"
-          >
-            <Search className="w-3.5 h-3.5" />
-          </Link>
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle Menu"
-            className={`p-1.5 rounded-lg transition-colors ${
-              isSolid ? 'text-slate-800 hover:bg-slate-200' : 'text-white hover:bg-white/10'
-            }`}
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
         </div>
-      </div>
 
-      {/* Mobile Navigation Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#f1f5f9] border-t border-slate-200 px-6 py-4 space-y-1.5 shadow-lg">
-          {NAV_LINKS.map((item) => {
-            const active = getIsActive(item)
-            return (
-              <Link
-                key={item.id}
-                to={item.to}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center gap-2 py-2.5 px-3 rounded-lg text-sm transition-colors ${
-                  active
-                    ? 'bg-[#7ea937] text-white font-bold'
-                    : 'text-slate-700 hover:text-[#0B4A38] hover:bg-slate-200 font-semibold'
-                }`}
+        {/* Mobile Navigation Drawer */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden bg-[#f1f5f9] border-t border-slate-200 px-6 py-4 space-y-1.5 shadow-lg">
+            {NAV_LINKS.map((item) => {
+              const active = getIsActive(item)
+              return (
+                <Link
+                  key={item.id}
+                  to={item.to}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex items-center gap-2 py-2.5 px-3 rounded-lg text-sm transition-colors ${
+                    active
+                      ? 'bg-[#7ea937] text-white font-bold'
+                      : 'text-slate-700 hover:text-[#0B4A38] hover:bg-slate-200 font-semibold'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                </Link>
+              )
+            })}
+          </div>
+        )}
+      </header>
+
+      {/* =================================================================== */}
+      {/* FUNCTIONAL GLOBAL SEARCH SLIDE-OVER DRAWER */}
+      {/* =================================================================== */}
+      {searchOpen && (
+        <div
+          onClick={() => setSearchOpen(false)}
+          className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-[2px] flex justify-end"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-[460px] h-full bg-[#FEF8F4] text-[#282828] shadow-2xl border-l border-[#DED9D5] flex flex-col"
+          >
+            {/* Drawer Header */}
+            <div className="p-6 border-b border-[#DED9D5] flex items-center justify-between">
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-[2px] text-[#D3322A] block">
+                  VIAN AGRO CATALOG
+                </span>
+                <h2 className="font-playfair font-semibold text-xl text-[#282828]">
+                  Search Products &amp; Crops
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSearchOpen(false)}
+                aria-label="Close Search"
+                className="w-9 h-9 flex items-center justify-center text-[#282828] hover:text-[#D3322A] cursor-pointer"
               >
-                <span>{item.label}</span>
-              </Link>
-            )
-          })}
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Search Input */}
+            <div className="p-5 border-b border-[#DED9D5] bg-white">
+              <div className="relative">
+                <Search className="w-4 h-4 text-[#282828]/60 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  ref={searchInputRef}
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search Potash, Bhu-Vardhan, Carbion, Sanjivani, Pepper..."
+                  className="w-full h-[46px] pl-10 pr-9 bg-[#FEF8F4] border border-[#282828] text-[13.5px] text-[#282828] placeholder:text-[#282828]/50 focus:outline-none"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Clear search query"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#282828]/60 hover:text-[#D3322A] cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Live Search Results */}
+            <div className="flex-1 overflow-y-auto p-5 space-y-3">
+              <div className="text-[11px] font-bold uppercase tracking-[1.4px] text-[#282828]/60 pb-1">
+                {searchQuery.trim()
+                  ? `${searchResults.length} Matching Results`
+                  : 'Featured Formulations & Guides'}
+              </div>
+
+              {searchResults.length === 0 ? (
+                <div className="py-12 text-center space-y-3">
+                  <p className="text-sm text-[#282828]/70">
+                    No matching items found for “{searchQuery}”.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    className="px-4 py-2 bg-[#121212] text-white text-xs font-bold uppercase tracking-[1.4px] cursor-pointer"
+                  >
+                    Reset Search
+                  </button>
+                </div>
+              ) : (
+                searchResults.map((item) => (
+                  <button
+                    type="button"
+                    key={item.title}
+                    onClick={() => handleSearchResultClick(item.to)}
+                    className="w-full text-left flex items-center gap-3.5 p-3 bg-white hover:bg-[#F5EFEA] border border-[#DED9D5] transition-colors cursor-pointer group"
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="w-14 h-16 object-cover bg-[#F5F2EE] border border-[#DED9D5] shrink-0"
+                    />
+                    <div className="flex-1 min-w-0 space-y-0.5">
+                      <span className="text-[10px] font-bold uppercase tracking-[1.4px] text-[#D3322A] block">
+                        {item.type}
+                      </span>
+                      <div className="font-playfair font-semibold text-[14px] text-[#282828] group-hover:text-[#D3322A] truncate transition-colors">
+                        {item.title}
+                      </div>
+                      <div className="text-[11.5px] text-[#282828]/70 truncate">
+                        {item.subtitle}
+                      </div>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-[#282828]/40 group-hover:text-[#D3322A] shrink-0" />
+                  </button>
+                ))
+              )}
+            </div>
+          </div>
         </div>
       )}
-    </header>
+    </>
   )
 }
