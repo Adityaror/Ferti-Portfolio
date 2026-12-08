@@ -4,35 +4,51 @@ import { Menu, X, ChevronDown, ArrowRight, Search } from 'lucide-react'
 
 const PRODUCT_CATEGORIES = [
   {
-    id: 'mruda-potash',
-    title: 'मृदा पोटाश (Mruda Potash — PDM K₂O)',
+    id: 'mruda-sanjivani',
+    title: 'Mruda Sanjivani (Packing: 50 kg)',
     items: [
-      'फलों का आकार, वजन व चमक बढ़ाता है',
-      'Net Weight: 50 kg • Primary Potassium'
+      '13 Potent Organic Ingredients Compost Blend',
+      'Orchards: 2–5 kg/plant • Vegetable: 10 bag/Acre'
     ]
   },
   {
-    id: 'bhu-vardhan',
-    title: 'भू-वर्धन (Bhu-Vardhan — NPK Organic Manure)',
+    id: 'mruda-bhu-dhan',
+    title: 'Mruda Bhu Dhan (Packing: 50 kg)',
     items: [
-      '100% जैविक खाद व जड़ों का तेज विकास',
-      'Net Weight: 50 kg • Basal & Soil Health'
+      'Granular Organic NPK (N 0.5%, P 0.5%, K 0.5%)',
+      'Orchards: 1–3 kg/plant • Vegetable: 5 bag/Acre'
     ]
   },
   {
     id: 'mruda-carbion',
-    title: 'मृदा कार्बियन (Mruda CARBION — Granules)',
+    title: 'Mruda Carbion (Packing: 10 kg)',
     items: [
-      'ऑर्गेनिक कार्बन व नमी धारण क्षमता',
-      'Net Weight: 10 kg • Active Carbon Granules'
+      'Leonardite Humic + Ascophyllum Seaweed + Amino',
+      'Orchards: 50–100 gm/plant • Vegetable: 2 bag/Acre'
     ]
   },
   {
-    id: 'mruda-sanjivani',
-    title: 'मृदा संजीवनी (Mruda Sanjivani — Manure)',
+    id: 'mruda-potash',
+    title: 'Mruda Potash (Packing: 50 kg)',
     items: [
-      'पौधों की जीवन शक्ति व फूल-फल टिकाव',
-      'Net Weight: 50 kg • Vitalizer & Stress Shield'
+      'PDM Molasses Potash • Min. 14.5% Water-Soluble K₂O',
+      'Orchards: 50–100 gm/plant • Vegetable: 2 bag/Acre'
+    ]
+  },
+  {
+    id: 'mruda-trishakti',
+    title: 'Mruda Trishakti (Packing: 25 kg)',
+    items: [
+      'Complete NPK + Secondary + Micronutrients',
+      'Orchards: 50–100 gm/plant • Vegetable: 2 bag/Acre'
+    ]
+  },
+  {
+    id: 'mruda-zyme',
+    title: 'Mruda Zyme (Packing: 25 kg)',
+    items: [
+      'Microbial Consortium + Seaweed, Enzymes & Auxins',
+      'Orchards: 100–150 gm/plant • Vegetable: 2 bag/Acre'
     ]
   }
 ]
@@ -51,43 +67,51 @@ const NAV_LINKS = [
 const SEARCH_INDEX = [
   {
     type: 'Product',
-    title: 'Mruda Potash (मृदा पोटाश) — PDM Potash K₂O',
-    subtitle: 'Net Weight: 50 kg • Fruit Sizing, Color & Brix',
-    keywords: 'potash mruda k2o potassium fruit size brix color',
-    to: '/products',
-    image: '/Products/image (3).png'
-  },
-  {
-    type: 'Product',
-    title: 'Bhu-Vardhan (भू-वर्धन) — 100% NPK Organic Manure',
-    subtitle: 'Net Weight: 50 kg • Soil Fertility & Root Growth',
-    keywords: 'bhu vardhan bhu-vardhan organic manure npk soil root',
-    to: '/products',
-    image: '/Products/image (4).png'
-  },
-  {
-    type: 'Product',
-    title: 'Mruda CARBION — Organic Carbon Granules',
-    subtitle: 'Net Weight: 10 kg • Moisture Retention & Uptake',
-    keywords: 'carbion carbon granules moisture retention soil',
-    to: '/products',
-    image: '/Products/image (5).png'
-  },
-  {
-    type: 'Product',
-    title: 'Mruda Sanjivani (मृदा संजीवनी) — Bio-Vitalizer Manure',
-    subtitle: 'Net Weight: 50 kg • Plant Vitality & Flower Retention',
-    keywords: 'sanjivani vitalizer bio-stimulant flower drop stress',
-    to: '/products',
+    title: 'Mruda Sanjivani — 13-Ingredient Organic Blend',
+    subtitle: 'Packing: 50 kg • Orchard: 2–5 kg/plant | Veg: 10 bag/Acre',
+    keywords: 'mruda sanjivani sanjeevani 13 organic neem soybean castor cow poultry',
+    to: '/products/mruda-sanjivani',
     image: '/Products/image (6).png'
   },
   {
     type: 'Product',
-    title: 'Mruda Potash Finisher Edition — Export Brix K₂O',
-    subtitle: 'Net Weight: 50 kg • Peak Ripening & Shelf Life',
-    keywords: 'potash finisher export brix ripening luster',
-    to: '/products',
-    image: '/Products/image (7).png'
+    title: 'Mruda Bhu Dhan — Granular Organic NPK (0.5:0.5:0.5)',
+    subtitle: 'Packing: 50 kg • Orchard: 1–3 kg/plant | Veg: 5 bag/Acre',
+    keywords: 'mruda bhu dhan bhu-dhan bhu vardhan npk urja soil granular',
+    to: '/products/mruda-bhu-dhan',
+    image: '/Products/no-product-image.jpg'
+  },
+  {
+    type: 'Product',
+    title: 'Mruda Carbion — Humic, Seaweed & Amino Granular',
+    subtitle: 'Packing: 10 kg • Orchard: 50–100 gm/plant | Veg: 2 bag/Acre',
+    keywords: 'mruda carbion leonardite humic ascophyllum seaweed amino trace',
+    to: '/products/mruda-carbion',
+    image: '/Products/image (5).png'
+  },
+  {
+    type: 'Product',
+    title: 'Mruda Potash — PDM Potash (Min. 14.5% K₂O)',
+    subtitle: 'Packing: 50 kg • Orchard: 50–100 gm/plant | Veg: 2 bag/Acre',
+    keywords: 'mruda potash pdm molasses 14.5 k2o sweetness shelf life',
+    to: '/products/mruda-potash',
+    image: '/Products/image (3).png'
+  },
+  {
+    type: 'Product',
+    title: 'Mruda Trishakti — NPK + Secondary + Micronutrients',
+    subtitle: 'Packing: 25 kg • Orchard: 50–100 gm/plant | Veg: 2 bag/Acre',
+    keywords: 'mruda trishakti npk secondary micronutrients all rounder sujalam',
+    to: '/products/mruda-trishakti',
+    image: '/Products/no-product-image.jpg'
+  },
+  {
+    type: 'Product',
+    title: 'Mruda Zyme — Microbial Consortium, Seaweed & Auxins',
+    subtitle: 'Packing: 25 kg • Orchard: 100–150 gm/plant | Veg: 2 bag/Acre',
+    keywords: 'mruda zyme microbial consortium biofertilizer enzymes auxins drought',
+    to: '/products/mruda-zyme',
+    image: '/Products/image (11).png'
   },
   {
     type: 'Crop Guide',
@@ -269,7 +293,7 @@ export default function Header() {
                       {PRODUCT_CATEGORIES.map((cat) => (
                         <Link
                           key={cat.id}
-                          to={`/products?category=${cat.id}`}
+                          to={`/products/${cat.id}`}
                           className="p-3 bg-[#FAFBF9] hover:bg-[#FFF8EE] rounded-xl border border-[#0B4A38]/10 hover:border-[#F29B2E]/50 transition-colors block"
                         >
                           <h4 className="text-xs font-bold text-[#0B4A38] mb-1.5">{cat.title}</h4>
@@ -284,7 +308,7 @@ export default function Header() {
                       ))}
                       <div className="col-span-2 pt-2.5 border-t border-gray-100 flex justify-between items-center text-xs">
                         <span className="text-gray-500 font-medium">
-                          5 Core Flagship Formulations
+                          6 Core Mruda Formulations
                         </span>
                         <div className="flex items-center gap-4">
                           <Link
@@ -373,15 +397,15 @@ export default function Header() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[460px] h-full bg-[#FEF8F4] text-[#282828] shadow-2xl border-l border-[#DED9D5] flex flex-col"
+            className="w-full max-w-[460px] h-full bg-[#FAFBF9] text-[#1E293B] shadow-2xl border-l border-[#0B4A38]/15 flex flex-col"
           >
             {/* Drawer Header */}
-            <div className="p-6 border-b border-[#DED9D5] flex items-center justify-between">
+            <div className="p-6 border-b border-[#0B4A38]/15 flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-[2px] text-[#D3322A] block">
+                <span className="text-[10px] font-bold uppercase tracking-[2px] text-[#7ea937] block">
                   VIAN AGRO CATALOG
                 </span>
-                <h2 className="font-playfair font-semibold text-xl text-[#282828]">
+                <h2 className="font-playfair font-semibold text-xl text-[#0B4A38]">
                   Search Products &amp; Crops
                 </h2>
               </div>
@@ -389,30 +413,30 @@ export default function Header() {
                 type="button"
                 onClick={() => setSearchOpen(false)}
                 aria-label="Close Search"
-                className="w-9 h-9 flex items-center justify-center text-[#282828] hover:text-[#D3322A] cursor-pointer"
+                className="w-9 h-9 flex items-center justify-center text-[#0B4A38] hover:text-[#7ea937] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Search Input */}
-            <div className="p-5 border-b border-[#DED9D5] bg-white">
+            <div className="p-5 border-b border-[#0B4A38]/15 bg-white">
               <div className="relative">
-                <Search className="w-4 h-4 text-[#282828]/60 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-[#0B4A38]/60 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   ref={searchInputRef}
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search Potash, Bhu-Vardhan, Carbion, Sanjivani, Pepper..."
-                  className="w-full h-[46px] pl-10 pr-9 bg-[#FEF8F4] border border-[#282828] text-[13.5px] text-[#282828] placeholder:text-[#282828]/50 focus:outline-none"
+                  placeholder="Search Sanjivani, Bhu Dhan, Carbion, Potash, Trishakti, Zyme..."
+                  className="w-full h-[46px] pl-10 pr-9 bg-[#FAFBF9] border border-[#0B4A38] text-[13.5px] text-[#1E293B] placeholder:text-[#1E293B]/50 focus:outline-none"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
                     aria-label="Clear search query"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#282828]/60 hover:text-[#D3322A] cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#0B4A38]/60 hover:text-[#7ea937] cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -422,7 +446,7 @@ export default function Header() {
 
             {/* Live Search Results */}
             <div className="flex-1 overflow-y-auto p-5 space-y-3">
-              <div className="text-[11px] font-bold uppercase tracking-[1.4px] text-[#282828]/60 pb-1">
+              <div className="text-[11px] font-bold uppercase tracking-[1.4px] text-[#0B4A38]/60 pb-1">
                 {searchQuery.trim()
                   ? `${searchResults.length} Matching Results`
                   : 'Featured Formulations & Guides'}
@@ -430,13 +454,13 @@ export default function Header() {
 
               {searchResults.length === 0 ? (
                 <div className="py-12 text-center space-y-3">
-                  <p className="text-sm text-[#282828]/70">
+                  <p className="text-sm text-[#1E293B]/70">
                     No matching items found for “{searchQuery}”.
                   </p>
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
-                    className="px-4 py-2 bg-[#121212] text-white text-xs font-bold uppercase tracking-[1.4px] cursor-pointer"
+                    className="px-4 py-2 bg-[#0B4A38] hover:bg-[#7ea937] text-white text-xs font-bold uppercase tracking-[1.4px] cursor-pointer transition-colors"
                   >
                     Reset Search
                   </button>
@@ -447,25 +471,25 @@ export default function Header() {
                     type="button"
                     key={item.title}
                     onClick={() => handleSearchResultClick(item.to)}
-                    className="w-full text-left flex items-center gap-3.5 p-3 bg-white hover:bg-[#F5EFEA] border border-[#DED9D5] transition-colors cursor-pointer group"
+                    className="w-full text-left flex items-center gap-3.5 p-3 bg-white hover:bg-[#F4F8F5] border border-[#0B4A38]/15 transition-colors cursor-pointer group"
                   >
                     <img
                       src={item.image}
                       alt={item.title}
-                      className="w-14 h-16 object-cover bg-[#F5F2EE] border border-[#DED9D5] shrink-0"
+                      className="w-14 h-16 object-cover bg-[#F4F8F5] border border-[#0B4A38]/15 shrink-0"
                     />
                     <div className="flex-1 min-w-0 space-y-0.5">
-                      <span className="text-[10px] font-bold uppercase tracking-[1.4px] text-[#D3322A] block">
+                      <span className="text-[10px] font-bold uppercase tracking-[1.4px] text-[#7ea937] block">
                         {item.type}
                       </span>
-                      <div className="font-playfair font-semibold text-[14px] text-[#282828] group-hover:text-[#D3322A] truncate transition-colors">
+                      <div className="font-playfair font-semibold text-[14px] text-[#0B4A38] group-hover:text-[#7ea937] truncate transition-colors">
                         {item.title}
                       </div>
-                      <div className="text-[11.5px] text-[#282828]/70 truncate">
+                      <div className="text-[11.5px] text-[#1E293B]/70 truncate">
                         {item.subtitle}
                       </div>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-[#282828]/40 group-hover:text-[#D3322A] shrink-0" />
+                    <ArrowRight className="w-4 h-4 text-[#0B4A38]/40 group-hover:text-[#7ea937] shrink-0" />
                   </button>
                 ))
               )}
