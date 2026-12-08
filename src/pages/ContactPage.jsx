@@ -10,31 +10,19 @@ import {
 } from 'lucide-react'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import { COMPANY_INFO } from '../data/mrudaProductsData'
 
 const LOCATIONS = [
   {
     id: 'hq',
-    pillLabel: 'OPERATIONAL HUB (ECO PARK)',
-    addressLabel: 'HUB ADDRESS',
-    address: 'Suite 400, Green Innovation Hub, Eco Park District',
-    phone: '+1 (555) 019-2834',
-    hours: 'Mon - Sat: 10:00 AM - 7:00 PM',
-    email: 'hello@example.com',
-    sla: 'Agronomy response within 24h',
-    mapSrc:
-      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d100000!2d0!3d0!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMDA!5e0!3m2!1sen!2sus!4v1600000000000!5m2!1sen!2sus'
-  },
-  {
-    id: 'field-lab',
-    pillLabel: 'AGRONOMY & DISPATCH CENTER (GUJARAT)',
-    addressLabel: 'DISPATCH ADDRESS',
-    address: 'Plot 14, Agro-Tech Park, Western Horticulture Corridor, Gujarat',
-    phone: '+1 (555) 014-9921',
-    hours: 'Mon - Sat: 9:00 AM - 6:30 PM',
-    email: 'hello@example.com',
-    sla: 'Direct field & dealer dispatch desk',
-    mapSrc:
-      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3671.9!2d72.5714!3d23.0225!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDAxJzIxLjAiTiA3MsKwMzQnMTcuMCJF!5e0!3m2!1sen!2sin!4v1600000000000!5m2!1sen!2sin'
+    pillLabel: 'VIAN AGRO SCIENCE PVT. LTD. (NASHIK ROAD)',
+    addressLabel: 'MANUFACTURED, PACKED & MARKETED BY',
+    address: `${COMPANY_INFO.companyName} — ${COMPANY_INFO.address}`,
+    phone: COMPANY_INFO.mobile,
+    hours: `Website: ${COMPANY_INFO.website}`,
+    email: COMPANY_INFO.email,
+    sla: 'Agronomy & Supply Support',
+    mapSrc: COMPANY_INFO.mapEmbedUrl
   }
 ]
 

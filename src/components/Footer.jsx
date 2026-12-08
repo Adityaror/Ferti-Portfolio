@@ -1,5 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { COMPANY_INFO } from '../data/mrudaProductsData'
 
 export default function Footer() {
   return (
@@ -53,38 +54,56 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Contact Details (Dummy Data) */}
+          {/* Column 3: Official Client Contact Details */}
           <div className="space-y-3">
             <h3 className="text-base font-bold text-white uppercase tracking-wider">
               Direct Contact
             </h3>
             <div className="space-y-2 text-xs sm:text-sm text-gray-300">
+              <p className="font-semibold text-white">
+                {COMPANY_INFO.companyName}
+              </p>
+              <p className="text-xs text-gray-300 leading-relaxed">
+                <span className="text-gray-400 block text-[11px] uppercase tracking-wider">Address:</span>
+                {COMPANY_INFO.address}
+              </p>
               <p>
-                <span className="text-gray-400 block text-[11px] uppercase tracking-wider">Phone:</span>
-                <a href="tel:+15550192834" className="hover:text-[#f5a623] text-white font-medium">+1 (555) 019-2834</a> / <a href="tel:+15550149921" className="hover:text-[#f5a623] text-white font-medium">+1 (555) 014-9921</a>
+                <span className="text-gray-400 block text-[11px] uppercase tracking-wider">Mobile:</span>
+                <a href={COMPANY_INFO.mobileHref} className="hover:text-[#f5a623] text-white font-medium">
+                  {COMPANY_INFO.mobile}
+                </a>
               </p>
               <p>
                 <span className="text-gray-400 block text-[11px] uppercase tracking-wider">Email:</span>
-                <a href="mailto:hello@example.com" className="hover:text-[#f5a623] text-white font-medium">hello@example.com</a>
+                <a href={COMPANY_INFO.emailHref} className="hover:text-[#f5a623] text-white font-medium">
+                  {COMPANY_INFO.email}
+                </a>
               </p>
-              <p className="text-xs text-gray-300 pt-1 leading-relaxed">
-                <span className="text-gray-400 block text-[11px] uppercase tracking-wider">Location:</span>
-                Suite 400, Green Innovation Hub, Eco Park District
+              <p>
+                <span className="text-gray-400 block text-[11px] uppercase tracking-wider">Website:</span>
+                <a
+                  href={COMPANY_INFO.websiteHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#f5a623] text-white font-medium"
+                >
+                  {COMPANY_INFO.website}
+                </a>
               </p>
             </div>
           </div>
 
-          {/* Column 4: Operational Hub Map Embed (Generic Placeholder) */}
+          {/* Column 4: Official Nashik Road Map Embed */}
           <div className="space-y-3">
             <h3 className="text-base font-bold text-white uppercase tracking-wider">
-              Operational Hub
+              Nashik Office
             </h3>
             <div className="rounded-2xl overflow-hidden border border-white/20 shadow-lg">
               <iframe
-                title="Location Map"
+                title="Vian Agro Science Pvt. Ltd. Location Map"
                 loading="lazy"
                 className="w-full h-36 border-0"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d100000!2d0!3d0!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMDA!5e0!3m2!1sen!2sus!4v1600000000000!5m2!1sen!2sus"
+                src={COMPANY_INFO.mapEmbedUrl}
                 allowFullScreen
               />
             </div>
@@ -93,7 +112,7 @@ export default function Footer() {
 
         {/* Bottom Bar (copyrit-block) */}
         <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
-          <p>Copyright © Vian Agro Science. All Rights Reserved.</p>
+          <p>Copyright © {COMPANY_INFO.companyName} All Rights Reserved.</p>
           <div className="flex gap-6">
             <a href="#" className="hover:text-white transition-colors">Terms & Conditions</a>
             <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>

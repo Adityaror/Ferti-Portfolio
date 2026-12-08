@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Check, ChevronRight, ArrowLeft, Plus, Minus } from 'lucide-react'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
-import { MRUDA_PRODUCTS, getMrudaProductBySlug } from '../data/mrudaProductsData'
+import { MRUDA_PRODUCTS, COMPANY_INFO, getMrudaProductBySlug } from '../data/mrudaProductsData'
 
 const TABS = [
   { id: 'highlights', label: 'KEY HIGHLIGHTS & BENEFITS' },
@@ -398,6 +398,44 @@ function ProductDetailContent({ productId }) {
                 </div>
               )
             })}
+          </div>
+
+          {/* Official Client Company & Contact Details Block */}
+          <div className="mt-8 bg-[#F4F8F5] border border-[#0B4A38]/15 p-6 sm:p-8">
+            <div className="text-[11px] font-bold uppercase tracking-[1.8px] text-[#7ea937] mb-2">
+              {COMPANY_INFO.heading}
+            </div>
+            <h3 className="font-playfair font-medium text-[22px] sm:text-[26px] text-[#0B4A38] mb-2">
+              {COMPANY_INFO.companyName}
+            </h3>
+            <p className="text-[14px] text-[#1E293B]/90 leading-relaxed mb-4">
+              {COMPANY_INFO.address}
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-[#0B4A38]/15 text-[13.5px]">
+              <div>
+                <span className="font-bold text-[#052e16]">Mobile : </span>
+                <a href={COMPANY_INFO.mobileHref} className="text-[#0B4A38] hover:text-[#7ea937] font-medium">
+                  {COMPANY_INFO.mobile}
+                </a>
+              </div>
+              <div>
+                <span className="font-bold text-[#052e16]">Email : </span>
+                <a href={COMPANY_INFO.emailHref} className="text-[#0B4A38] hover:text-[#7ea937] font-medium">
+                  {COMPANY_INFO.email}
+                </a>
+              </div>
+              <div>
+                <span className="font-bold text-[#052e16]">Website : </span>
+                <a
+                  href={COMPANY_INFO.websiteHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#0B4A38] hover:text-[#7ea937] font-medium"
+                >
+                  {COMPANY_INFO.website}
+                </a>
+              </div>
+            </div>
           </div>
         </section>
 

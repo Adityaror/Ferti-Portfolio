@@ -1,4 +1,22 @@
 // ============================================================================
+// OFFICIAL CLIENT COMPANY & CONTACT DETAILS
+// ============================================================================
+export const COMPANY_INFO = {
+  heading: 'MANUFACTURED, PACKED & MARKETED BY:',
+  companyName: 'Vian Agro Science Pvt. Ltd.',
+  address:
+    'Shop No. 02, Krishna Colony, Dattamandir Signal, Nashik Road, Nashik, Maharashtra – 422101.',
+  mobile: '+91 97635 31458',
+  mobileHref: 'tel:+919763531458',
+  email: 'vianagroscience@gmail.com',
+  emailHref: 'mailto:vianagroscience@gmail.com',
+  website: 'www.vianagroscience.com',
+  websiteHref: 'https://www.vianagroscience.com',
+  mapEmbedUrl:
+    'https://maps.google.com/maps?q=Shop+No.+02,+Krishna+Colony,+Dattamandir+Signal,+Nashik+Road,+Nashik,+Maharashtra+422101&t=&z=15&ie=UTF8&iwloc=&output=embed'
+}
+
+// ============================================================================
 // 6 AUTHENTIC VIAN AGRO PRODUCTS FROM public/Products/
 // Exact Descriptions, Features, Recommended Dosages & Packing Sizes
 // ============================================================================
